@@ -1,7 +1,7 @@
 (function(){
 'use strict';
-var API='https://zujlajyakkddydaydqhg.supabase.co/functions/v1/career-switch';
-var KEY='sb_publishable_nTiFaYQHVBSboK_uzxOtkQ_BCurnPES';
+var API='https://gvfsilxhndnbtxszpbbn.supabase.co/functions/v1/career-switch';
+var KEY='sb_publishable_sbl7KZDHCYwni6m8QWVTRw_jogclIVj';
 try{var o=new URLSearchParams(location.search).get('api');if(o&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname))API=o;}catch(e){}
 var WA='918088648210';
 var DOMAINS=['Azure Cloud','AWS Cloud','DevOps','Azure Virtual Desktop (AVD)','Data Engineering','Data Science / ML','Generative AI','Cybersecurity','Power Platform','SRE / Platform','Full-stack Development','Test Automation','SAP','Salesforce'];

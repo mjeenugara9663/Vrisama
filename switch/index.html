@@ -66,7 +66,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;padding
 .card h2{font-size:1.55rem;margin:6px 0 8px}
 .card .sub{color:var(--dim);margin-bottom:18px}
 label.f{display:block;font-weight:800;font-size:.92rem;margin:16px 0 6px;color:var(--navy)}
-input[type=text],input[type=number],textarea{width:100%;font:500 1rem var(--body);padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;color:var(--text);background:#fff}
+input[type=text],input[type=email],input[type=number],textarea{width:100%;font:500 1rem var(--body);padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;color:var(--text);background:#fff}
 input:focus,textarea:focus{outline:3px solid rgba(47,102,232,.25);border-color:var(--blue2)}
 textarea{min-height:140px;resize:vertical}
 :focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
@@ -205,7 +205,7 @@ footer a{color:var(--dim)}
   <div class="steps"><span class="on"></span><span></span><span></span><span></span></div>
   <span class="stepnum">Step 1 of 4</span>
   <h2>Your current resume</h2>
-  <p class="sub">Upload a PDF, Word (.docx) or text file. It's read in your browser and only the text is sent for analysis. We don't keep your resume file.</p>
+  <p class="sub">Upload a PDF, Word (.docx) or text file. It's read on your device and never uploaded. Before anything is sent, we remove your email, phone number, links, address, date of birth and ID numbers; they aren't needed for career advice.</p>
   <div class="drop" id="drop" tabindex="0" role="button" aria-label="Upload resume">
     <strong>Tap to upload your resume</strong><span>PDF, DOCX or TXT · or drag it here</span>
     <input type="file" id="file" accept=".pdf,.docx,.txt,application/pdf" hidden>
@@ -244,7 +244,10 @@ footer a{color:var(--dim)}
     <div><label class="f" for="days">Days</label><input type="number" id="days" min="7" max="730" value="90"></div>
     <div><label class="f" for="hours">Study hours per day</label><div class="range"><input type="range" id="hours" min="0.5" max="8" step="0.5" value="2"><output id="hoursout">2 h</output></div></div>
   </div>
-  <label class="consent"><input type="checkbox" id="consent"><span>I agree that my resume text and answers are processed by AI to prepare my report, and that Vrisama keeps the report (not the resume file) so I can reopen it. See the <a href="#privacy">privacy notice</a>.</span></label>
+  <label class="f" for="email">Email for data notices (optional)</label>
+  <input type="email" id="email" maxlength="120" autocomplete="email" placeholder="Only used if there is a problem with your data. No marketing.">
+  <label class="consent"><input type="checkbox" id="adult"><span>I am 18 years or older.</span></label>
+  <label class="consent"><input type="checkbox" id="consent"><span>I agree that my resume text (with contact details removed) and answers are processed by AI to prepare my report, and that Vrisama keeps the report for 90 days so I can reopen or delete it. I have read the <a href="/switch/privacy/" target="_blank">privacy notice</a> and <a href="/switch/terms/" target="_blank">terms</a>.</span></label>
   <p class="err" id="e3"></p>
   <div class="nav"><button class="btn ghost" type="button" data-go="domain">&larr; Back</button><button class="btn" type="button" id="n3">Start knowledge check &rarr;</button></div>
 </section>
@@ -266,6 +269,7 @@ footer a{color:var(--dim)}
   <div class="qprog" id="qprog"></div>
   <div id="questions"></div>
   <p class="err" id="e4"></p>
+  <p style="font-size:.85rem;color:var(--dim);margin-top:8px">By paying you agree to the <a href="/switch/terms/" target="_blank">terms</a> and <a href="/switch/refund/" target="_blank">refund policy</a>.</p>
   <div class="nav"><span></span><button class="btn gold" type="button" id="n4">Get my report · ₹25 &rarr;</button></div>
 </section>
 
@@ -274,10 +278,10 @@ footer a{color:var(--dim)}
 
 </main>
 
-<div class="noprint"><details id="privacy" style="margin:0 0 20px"><summary>Privacy notice (DPDP Act 2023)</summary>
-<p style="margin-top:10px;font-size:.92rem;color:var(--dim)"><b>Who:</b> Vrisama (Manjunatha Jeenugara), Bengaluru. <b>What we collect:</b> your resume text, chosen domain, timeline, quiz answers and first name, only to prepare your report. <b>Your resume file</b> is read in your browser and is never uploaded or stored; we keep a short AI summary of it with your report so you can reopen it from your private link. <b>Who processes it:</b> an AI provider prepares the analysis; job posts come from Adzuna; payments are handled by Razorpay (we never see your card or UPI details). <b>Your rights:</b> to see, correct or delete your report, or withdraw consent, WhatsApp +91 80886 48210 with your report link and we will act within 7 days. This report is guidance, not a job guarantee.</p></details></div>
+
 <footer>
-  &copy; <span id="yr">2026</span> Vrisama, Bengaluru · <a href="https://vrisama.in/">vrisama.in</a> · <a href="https://vrisama.in/training/">Training</a> · <a href="https://wa.me/918088648210">WhatsApp</a><br>
+  <a href="/switch/privacy/">Privacy notice</a> · <a href="/switch/terms/">Terms</a> · <a href="/switch/refund/">Refunds</a> · <a href="/pricing/">Pricing</a> · <a href="/contact/">Contact</a> · <a href="/about/">About</a><br>
+  &copy; <span id="yr">2026</span> Vrisama, Bengaluru · <a href="https://vrisama.in/">vrisama.in</a> · <a href="https://vrisama.in/training/">Training</a><br>
   This report is guidance from AI and live job data, not a job guarantee.
 </footer>
 </div>
@@ -293,10 +297,21 @@ try{var o=new URLSearchParams(location.search).get('api');if(o&&/^(localhost|127
 var WA='918088648210';
 var DOMAINS=['Azure Cloud','AWS Cloud','DevOps','Azure Virtual Desktop (AVD)','Data Engineering','Data Science / ML','Generative AI','Cybersecurity','Power Platform','SRE / Platform','Full-stack Development','Test Automation','SAP','Salesforce'];
 var DAYS=[30,60,90,120,180,365];
-var ERR={consent:'Please tick the consent box.',resume_short:'Your resume text looks too short. Upload the file again or paste more detail.',target:'Pick or type the domain you want.',days:'Days must be between 7 and 730.',hours:'Study hours must be between 0.5 and 16.',too_many:'Too many tries from this device. Please wait an hour and try again.',ai_not_configured:'The advisor is being set up. Please try again in a little while.',ai_failed:'The AI could not finish this time. Please try again.',payment_required:'Payment is needed to unlock the report.',payment_invalid:'We could not verify the payment. If money was taken, WhatsApp us and we will fix it.',payment_setup:'Payment could not start. Please try again.',not_found:'This report link is not valid.',server:'Something went wrong on our side. Please try again.',network:'Network problem. Check your connection and try again.'};
+var ERR={consent:'Please tick the consent box.',adult:'This service is for people aged 18 or older.',email:'Please check your email address, or leave it empty.',resume_short:'Your resume text looks too short. Upload the file again or paste more detail.',target:'Pick or type the domain you want.',days:'Days must be between 7 and 730.',hours:'Study hours must be between 0.5 and 16.',too_many:'Too many tries from this device. Please wait an hour and try again.',ai_not_configured:'The advisor is being set up. Please try again in a little while.',ai_failed:'The AI could not finish this time. Please try again.',payment_required:'Payment is needed to unlock the report.',payment_invalid:'We could not verify the payment. If money was taken, WhatsApp us and we will fix it.',payment_setup:'Payment could not start. Please try again.',not_found:'This report link is not valid.',server:'Something went wrong on our side. Please try again.',network:'Network problem. Check your connection and try again.'};
 var S={resume:'',file:'',target:'',days:90,hours:2,sess:null,qs:[],ans:[]};
 var $=function(id){return document.getElementById(id)};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+function redact(t){var n=0,c=function(tag){return function(m){n++;return tag}};
+  t=t.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,c('[email]'))
+   .replace(/\b(?:https?:\/\/|www\.)\S+/gi,c('[link]'))
+   .replace(/\b(?:linkedin|github)\.com\/\S+/gi,c('[link]'))
+   .replace(/(?:\+|00)?\d[\d\s().-]{8,}\d/g,function(m){if(m.replace(/\D/g,'').length>=10){n++;return '[phone]'}return m})
+   .replace(/\b(?:pin|pincode|pin code|zip)\s*[:\-]?\s*\d{6}\b/gi,c('[pincode]'))
+   .replace(/\b(?:d\.?o\.?b\.?|date of birth|born on)\s*[:\-]?\s*(?:\d{1,2}[\/.\- ]\d{1,2}[\/.\- ]\d{2,4}|\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]{3,9},?\s+\d{4}|[A-Za-z]{3,9}\s+\d{1,2},?\s+\d{4})/gi,c('[dob]'))
+   .replace(/\b[A-Z]{5}\d{4}[A-Z]\b/g,c('[id-number]'))
+   .replace(/\b(?:address|addr|residence|permanent address|current address)\s*[:\-][^\n]*/gi,c('[address]'))
+   .replace(/\b(?:aadhaar|aadhar|pan|passport)(?:\s*(?:no\.?|number|card))?\s*[:\-]?\s*[A-Z0-9 ]{6,20}/gi,c('[id-number]'));
+  return {text:t,count:n};}
 var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 $('yr').textContent=new Date().getFullYear();
 
@@ -344,7 +359,9 @@ function readFile(f){
 $('n1').addEventListener('click',function(){
   var t=$('resume').value.trim();
   if(t.replace(/\s/g,'').length<200){$('e1').textContent=ERR.resume_short;return;}
-  S.resume=t;$('e1').textContent='';show('domain');
+  var rd=redact(t);S.resume=rd.text;$('resume').value=rd.text;$('e1').textContent='';
+  if(rd.count){$('fileok').textContent='✓ Removed '+rd.count+' contact or ID detail'+(rd.count>1?'s':'')+' before analysis (email, phone, links, address, ID numbers).';$('fileok').hidden=false;}
+  show('domain');
 });
 
 /* ---- step 2: domain ---- */
@@ -363,10 +380,12 @@ $('hours').addEventListener('input',function(){$('hoursout').textContent=$('hour
 $('n3').addEventListener('click',function(){
   var d=parseInt($('days').value,10),h=parseFloat($('hours').value);
   if(!(d>=7&&d<=730)){$('e3').textContent=ERR.days;return;}
+  if(!$('adult').checked){$('e3').textContent=ERR.adult;return;}
+  var em=$('email').value.trim();if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$('e3').textContent=ERR.email;return;}
   if(!$('consent').checked){$('e3').textContent=ERR.consent;return;}
   S.days=d;S.hours=h;$('e3').textContent='';
   loading(['Reading your resume…','Understanding your experience…','Checking what '+S.target+' really means in jobs…','Writing your 12 questions…'],'This takes about 20–40 seconds.');
-  api({action:'quiz',resume_text:S.resume,target:S.target,days:d,hours:h,name:$('name').value.trim(),consent:true}).then(function(r){
+  api({action:'quiz',resume_text:S.resume,target:S.target,days:d,hours:h,name:$('name').value.trim(),email:$('email').value.trim(),adult:true,consent:true}).then(function(r){
     stopLoading();S.sess=r;S.qs=r.questions;S.ans=r.questions.map(function(){return null});renderQuiz(r);
   }).catch(function(e){stopLoading();show('time');$('e3').textContent=ERR[e.message]||ERR.server;});
 });
@@ -424,7 +443,7 @@ function renderReport(r){
   h+='<div class="verdict '+esc(v.level)+'"><span class="tag">'+(LV[v.level]||'VERDICT')+'</span>'+(r.name?'<p style="margin:0 0 6px;color:#B4C3F0;font-weight:700">'+esc(r.name)+"'s career switch report · "+esc(r.target)+'</p>':'')+'<h2>'+esc(v.headline)+'</h2><p>'+esc(v.honest_note)+'</p>'+
      '<div class="stats"><div><b>'+(R.readiness_pct|0)+'%</b><span>ready today</span></div><div><b>'+(r.score|0)+'/'+(r.total|0)+'</b><span>knowledge check</span></div><div><b>'+(v.realistic_days|0)+'</b><span>realistic days (you chose '+(r.days|0)+')</span></div><div><b>Day '+(R.apply_from_day|0)+'</b><span>start applying</span></div></div></div>';
   h+='<div class="summary"><span class="stepnum">Your summary</span><h3>Aim for: '+esc(R.recommended_role)+'</h3><p class="one">'+esc(sm.one_line)+'</p><div class="two"><div><b>What you already have</b><ul>'+(sm.have||[]).map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul></div><div><b>What you need to do in '+(sm.in_days|0)+' days</b><ul>'+(sm.todo||[]).map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div>'+
-     '<div class="actions noprint"><a class="btn wa" id="share" target="_blank" rel="noopener">Send summary on WhatsApp</a><button class="btn ghost" type="button" id="pdf">Save as PDF</button><button class="btn ghost" type="button" id="copy">Copy report link</button></div></div>';
+     '<div class="actions noprint"><a class="btn wa" id="share" target="_blank" rel="noopener">Send summary on WhatsApp</a><button class="btn ghost" type="button" id="pdf">Save as PDF</button><button class="btn ghost" type="button" id="copy">Copy report link</button></div><p class="noprint" style="font-size:.85rem;color:var(--dim);margin-top:12px">Anyone with your report link can open it. Share it only with people you trust. Reports are deleted automatically after 90 days.</p></div>';
   h+='<div class="two"><div class="card sec"><h3>Strengths you carry over</h3><ul class="list">'+(R.have||[]).map(function(x){return'<li><b>'+esc(x.skill)+'</b><small>'+esc(x.why_it_helps)+'</small></li>'}).join('')+'</ul></div>'+
      '<div class="card sec"><h3>Gaps to close</h3><ul class="list">'+(R.gaps||[]).map(function(x){return'<li><b>'+esc(x.skill)+'</b><span class="pri '+(x.priority==='must'?'must':'good')+'">'+(x.priority==='must'?'must have':'good to have')+'</span><small>You now: '+esc(x.now)+' · about '+(x.days|0)+' days</small></li>'}).join('')+'</ul></div></div>';
   h+='<div class="card sec"><h3>What the job market asks for</h3><p class="sub" style="color:var(--dim);margin-bottom:10px">'+esc(m.source_note)+(m.salary_note?' · '+esc(m.salary_note):'')+'</p><b>Must have</b>'+bars(m.must_have,'',maxJ)+'<b style="display:block;margin-top:14px">Better to have</b>'+bars(m.better_to_have,'b',maxJ)+'</div>';
@@ -438,7 +457,7 @@ function renderReport(r){
   if(tq)h+='<div class="card sec"><h3>Look for jobs on the best job sites</h3><p style="color:var(--dim);margin-bottom:14px">Live searches for <b>'+esc(tq)+'</b> in India. Set a job alert on each so new posts come to you, and apply from <b>day '+(R.apply_from_day|0)+'</b> of your plan.</p><div class="sites">'+SITES.map(function(s){return'<a class="site" href="'+esc(s[3])+'" target="_blank" rel="noopener"><i style="background:'+s[2]+'">'+s[1]+'</i><span><b>'+s[0]+' &rarr;</b><small>'+s[4]+'</small></span></a>'}).join('')+'</div></div>';
   if((r.review||[]).length)h+='<details class="noprint" style="margin-bottom:22px"><summary>See your knowledge check answers</summary>'+r.review.map(function(q,i){var ok=q.chosen===q.answer;return'<div class="rv"><b>Q'+(i+1)+'.</b> '+esc(q.q)+'<br>'+(ok?'<span class="y">✓ Correct</span>':'<span class="n">'+(q.chosen<0?'Not known yet':'✗ You chose: '+esc(q.options[q.chosen]))+'</span>')+' · Answer: '+esc(q.options[q.answer])+'</div>'}).join('')+'</details>';
   h+='<div class="cta noprint"><h3>Want a trainer to walk this plan with you?</h3><p>Manju runs live Azure, cloud and AI training with hands-on labs. Bring this report and he will tell you honestly if the course fits.</p><div class="actions"><a class="btn gold" href="https://vrisama.in/training/">See training</a><a class="btn wa" id="talk" target="_blank" rel="noopener">WhatsApp Manju</a></div></div>';
-  h+='<p class="noprint" style="text-align:center;margin-bottom:10px"><a href="./" id="again">Check another domain</a></p>';
+  h+='<div class="noprint" style="text-align:center;margin-bottom:10px"><a href="./" id="again">Check another domain</a><br><button class="btn ghost" type="button" id="del" style="margin-top:14px;color:var(--red);border-color:#F2B8B5">Delete my report and data</button><p class="err" id="delmsg"></p></div>';
   $('v-report').innerHTML=h;show('report');
   var link='https://vrisama.in/switch/#r='+r.id+'.'+(S.sess?S.sess.token:(location.hash.split('.')[1]||''));
   var msg='My career switch plan from Vrisama\n\nTarget: '+(R.recommended_role||r.target)+'\nVerdict: '+(LV[v.level]||'')+' · ready '+(R.readiness_pct|0)+'% · '+(v.realistic_days|0)+' days\n\nI have:\n- '+(sm.have||[]).join('\n- ')+'\n\nTo do in '+(sm.in_days|0)+' days:\n- '+(sm.todo||[]).join('\n- ')+'\n\nFull report: '+link;
@@ -446,6 +465,13 @@ function renderReport(r){
   $('talk').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hi Manju, I did the Career Switch check for '+(R.recommended_role||r.target)+'. Can you guide me? '+link);
   $('pdf').addEventListener('click',function(){window.print()});
   $('copy').addEventListener('click',function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(function(){b.textContent='Copied ✓'},function(){prompt('Copy your report link:',link)})});
+  var armed=false;$('del').addEventListener('click',function(){var b=this;
+    if(!armed){armed=true;b.textContent='Tap again to delete permanently';setTimeout(function(){armed=false;b.textContent='Delete my report and data'},6000);return;}
+    b.disabled=true;var tok=S.sess?S.sess.token:'';api({action:'delete',id:r.id,token:tok}).then(function(){
+      try{if(store.get('vrisama_switch_last')===r.id+'.'+tok)localStorage.removeItem('vrisama_switch_last')}catch(e){}
+      history.replaceState(null,'',location.pathname+location.search);
+      $('v-report').innerHTML='<div class="card" style="text-align:center"><h2>Your report and data are deleted</h2><p class="sub" style="margin-top:10px">Everything about this check has been erased from our database. A security log keeps only that a deletion happened, with no personal data.</p><a class="btn" href="./">Back to start</a></div>';window.scrollTo(0,0);
+    }).catch(function(e){b.disabled=false;armed=false;b.textContent='Delete my report and data';$('delmsg').textContent=ERR[e.message]||ERR.server;});});
   $('again').addEventListener('click',function(e){e.preventDefault();history.replaceState(null,'',location.pathname+location.search);location.reload();});
 }
 

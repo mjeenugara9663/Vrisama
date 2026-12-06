@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career Switch Advisor | Vrisama: an honest plan to switch IT domains for ₹25</title>
+<meta name="description" content="Upload your resume, pick the IT domain you want to move into, take a 12-question check, and get an honest AI gap analysis, 25 live Indian job posts and a day-by-day plan. ₹25 per report.">
+<link rel="canonical" href="https://vrisama.in/switch/">
+<meta name="theme-color" content="#0B3FC4">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vrisama">
+<meta property="og:title" content="Switching IT domains? Get an honest plan for ₹25">
+<meta property="og:description" content="AI reads your resume, tests what you know, checks 25 live job posts and tells you the truth: what you have, what's missing and how many days it really takes.">
+<meta property="og:url" content="https://vrisama.in/switch/">
+<meta property="og:image" content="https://vrisama.in/manju.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B3FC4'/%3E%3Cpath d='M17 19l15 28 15-28' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0B3FC4;--blue2:#2F66E8;--blue3:#7FA2F5;--navy:#0A1F5C;--sky:#EAF0FF;--gold:#FFC21A;--text:#16224A;--dim:#56628A;--line:#C3D1F5;--green:#0E8A4F;--amber:#B86E00;--red:#B3261E;
+--display:"Archivo","Segoe UI",system-ui,Arial,sans-serif;--body:"Manrope","Segoe UI",system-ui,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:500 1rem/1.6 var(--body);color:var(--text);background:#F4F7FF}
+[hidden]{display:none!important}
+a{color:var(--blue)}
+h1,h2,h3{font-family:var(--display);font-stretch:112%;line-height:1.08;margin:0;color:var(--navy)}
+p{margin:0}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.mark{font:900 1.3rem var(--display);font-stretch:118%;text-decoration:none;color:var(--navy);display:flex;align-items:center;gap:9px}
+.mark i{display:block;width:26px;height:16px;background:var(--blue);transform:skewX(-22deg)}
+.top a.home{font-weight:700;text-decoration:none;color:var(--dim);font-size:.92rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:800 1rem var(--body);text-decoration:none;padding:14px 26px;border-radius:999px;border:0;cursor:pointer;background:var(--blue);color:#fff;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(11,63,196,.28)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn.wa{background:#25D366;color:#073B1E}
+/* hero */
+.hero{background:var(--navy);color:#fff;border-radius:22px;padding:38px 34px;position:relative;overflow:hidden;margin-bottom:26px}
+.hero::before,.hero::after{content:"";position:absolute;transform:skewX(-20deg);border-radius:4px}
+.hero::before{right:-40px;top:-30px;width:260px;height:180px;background:var(--blue);opacity:.8}
+.hero::after{right:90px;bottom:-60px;width:180px;height:150px;background:var(--blue2);opacity:.5}
+.hero>*{position:relative;z-index:1}
+.kicker{display:inline-block;font:800 .75rem var(--body);letter-spacing:.09em;color:var(--gold);text-transform:uppercase;margin-bottom:12px}
+.hero h1{color:#fff;font-size:clamp(2rem,5.4vw,3.2rem);font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .lede{color:#C9D4FF;font-size:1.08rem;margin:16px 0 22px;max-width:36em}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.pills li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:.86rem;padding:6px 12px;border-radius:999px}
+.price{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.price small{color:#B4C3F0;font-size:.9rem}
+.price b{font:900 2rem var(--display);color:var(--gold)}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
+.why div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.why strong{display:block;font:800 1rem var(--display);font-stretch:108%;color:var(--navy);margin-bottom:4px}
+.why span{color:var(--dim);font-size:.9rem;line-height:1.45;display:block}
+/* card + steps */
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;margin-bottom:22px;box-shadow:0 6px 24px rgba(10,31,92,.06)}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps span{flex:1;height:6px;border-radius:9px;background:var(--line)}
+.steps span.on{background:var(--blue)}
+.stepnum{font:800 .78rem var(--body);letter-spacing:.08em;color:var(--blue);text-transform:uppercase}
+.card h2{font-size:1.55rem;margin:6px 0 8px}
+.card .sub{color:var(--dim);margin-bottom:18px}
+label.f{display:block;font-weight:800;font-size:.92rem;margin:16px 0 6px;color:var(--navy)}
+input[type=text],input[type=number],textarea{width:100%;font:500 1rem var(--body);padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;color:var(--text);background:#fff}
+input:focus,textarea:focus{outline:3px solid rgba(47,102,232,.25);border-color:var(--blue2)}
+textarea{min-height:140px;resize:vertical}
+:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+.drop{border:2px dashed var(--blue3);border-radius:16px;padding:26px;text-align:center;background:var(--sky);cursor:pointer;transition:background .15s}
+.drop:hover,.drop.over{background:#DCE6FF}
+.drop strong{display:block;font:800 1.05rem var(--display);color:var(--navy)}
+.drop span{color:var(--dim);font-size:.9rem}
+.ok{color:var(--green);font-weight:800;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;font:700 .92rem var(--body);color:var(--navy);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.range{display:flex;align-items:center;gap:12px}
+.range input{flex:1;accent-color:var(--blue)}
+.range output{font:900 1.3rem var(--display);color:var(--blue);min-width:3.5em}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:.9rem;color:var(--dim)}
+.consent input{margin-top:4px;width:18px;height:18px;accent-color:var(--blue)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}
+.err{color:var(--red);font-weight:700;margin-top:12px;min-height:1.2em}
+.note{background:#FFF7DC;border:1px solid #F4D77A;border-radius:14px;padding:14px 16px;margin-bottom:18px;color:#5A4300}
+.note b{color:#3D2E00}
+/* quiz */
+.q{border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.q .meta{font:800 .74rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.q p{font-weight:700;color:var(--navy);margin-bottom:12px}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin-top:8px;cursor:pointer}
+.q label:has(input:checked){border-color:var(--blue);background:var(--sky)}
+.q input{margin-top:4px;accent-color:var(--blue)}
+.q label.idk{border-style:dashed;color:var(--dim)}
+.qprog{position:sticky;top:0;background:#fff;padding:10px 0;z-index:2;font-weight:800;color:var(--blue);font-size:.9rem}
+/* loading */
+.load{text-align:center;padding:30px 10px}
+.spin{width:54px;height:54px;border-radius:50%;border:5px solid var(--sky);border-top-color:var(--blue);margin:0 auto 18px;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.load strong{display:block;font:800 1.15rem var(--display);color:var(--navy)}
+.load span{color:var(--dim)}
+/* report */
+.verdict{border-radius:20px;padding:26px;color:#fff;margin-bottom:22px;background:var(--navy);position:relative;overflow:hidden}
+.verdict .tag{display:inline-block;font:900 .8rem var(--body);letter-spacing:.08em;padding:6px 12px;border-radius:999px;margin-bottom:12px;background:var(--gold);color:var(--navy)}
+.verdict.realistic .tag{background:#43D18B;color:#05331C}
+.verdict.not_realistic .tag{background:#FF8A80;color:#4A0400}
+.verdict h2{color:#fff;font-size:clamp(1.5rem,3.6vw,2.1rem)}
+.verdict p{color:#DCE5FF;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.stats div{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px}
+.stats b{display:block;font:900 1.5rem var(--display);color:var(--gold)}
+.stats span{font-size:.8rem;color:#C9D4FF}
+.sec h3{font-size:1.25rem;margin-bottom:12px}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:10px 0;border-top:1px solid var(--sky)}
+.list li:first-child{border-top:0}
+.list b{color:var(--navy)}
+.list small{display:block;color:var(--dim)}
+.pri{display:inline-block;font:800 .7rem var(--body);text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.pri.must{background:#FFE1DE;color:var(--red)}.pri.good{background:var(--sky);color:var(--blue)}
+.bar{display:grid;grid-template-columns:minmax(110px,190px) 1fr 44px;gap:10px;align-items:center;margin:8px 0;font-weight:700;font-size:.92rem}
+.bar i{display:block;height:12px;border-radius:9px;background:var(--blue)}
+.bar i.b{background:var(--blue3)}
+.bar em{font-style:normal;color:var(--dim);font-size:.85rem;text-align:right}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.plan{position:relative;padding-left:26px}
+.plan::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.phase{position:relative;margin-bottom:18px}
+.phase::before{content:"";position:absolute;left:-23px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px var(--sky)}
+.phase .d{font:800 .78rem var(--body);letter-spacing:.06em;color:var(--blue);text-transform:uppercase}
+.phase strong{display:block;font:800 1.05rem var(--display);color:var(--navy);margin:2px 0 6px}
+.phase ul{margin:0 0 6px;padding-left:18px;color:var(--text)}
+.phase .out{font-size:.9rem;color:var(--green);font-weight:700}
+.jobs{display:grid;gap:10px}
+.job{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--text)}
+.job:hover{border-color:var(--blue);background:var(--sky)}
+.job b{display:block;color:var(--navy)}
+.job small{color:var(--dim)}
+.summary{background:var(--sky);border:1.5px solid var(--blue3);border-radius:20px;padding:24px;margin-bottom:22px}
+.summary h3{margin-bottom:6px}
+.summary .one{font-weight:800;color:var(--blue);margin-bottom:14px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+details{border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:#fff}
+details summary{cursor:pointer;font-weight:800;color:var(--navy)}
+.rv{padding:10px 0;border-top:1px solid var(--sky);font-size:.92rem}
+.rv .y{color:var(--green);font-weight:800}.rv .n{color:var(--red);font-weight:800}
+.cta{background:var(--navy);color:#C9D4FF;border-radius:20px;padding:24px;margin-bottom:22px}
+.cta h3{color:#fff;margin-bottom:6px}
+footer{color:var(--dim);font-size:.85rem;padding:24px 0 40px;text-align:center}
+footer a{color:var(--dim)}
+@media (max-width:720px){
+  .why{grid-template-columns:1fr}.row,.two{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
+  .hero{padding:28px 22px}.card{padding:22px 18px}.nav .btn{flex:1}
+}
+@media print{
+  body{background:#fff}.top,.hero,.why,.actions,.cta,footer,.noprint{display:none!important}
+  .card,.summary,details{box-shadow:none;break-inside:avoid}.verdict{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  details{display:block}details>*{display:block}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:3s!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="https://vrisama.in/"><i></i>Vrisama</a>
+  <a class="home" href="https://vrisama.in/">vrisama.in</a>
+</header>
+
+<main id="app">
+
+<!-- INTRO -->
+<section id="v-intro">
+  <div class="hero">
+    <span class="kicker">AI Career Switch Advisor</span>
+    <h1>Switching IT domains? <em>Know the truth first.</em></h1>
+    <p class="lede">Upload your resume, pick the domain you want to move into and take a 12-question check. A top-tier AI model compares you with 25 live Indian job posts and gives you an honest verdict, your skill gaps and a day-by-day plan.</p>
+    <ul class="pills"><li>Cloud &amp; Azure</li><li>DevOps</li><li>Data</li><li>AI / ML</li><li>Cybersecurity</li><li>AVD</li><li>Any IT domain</li></ul>
+    <div class="price">
+      <button class="btn gold" type="button" data-go="resume">Start my switch check &rarr;</button>
+      <div><b>₹25</b> <small>per report · about 10 minutes</small></div>
+    </div>
+  </div>
+  <div class="why">
+    <div><strong>Honest, not hype</strong><span>If your target is a skill rather than a job, or your timeline is too short, it tells you plainly and shows the realistic path.</span></div>
+    <div><strong>Real job market</strong><span>Must-have and better-to-have skills counted from 25 current job posts in India, with links to apply.</span></div>
+    <div><strong>A plan you can follow</strong><span>Phase-by-phase tasks, labs, certifications and the day you should start applying, sized to your study hours.</span></div>
+  </div>
+  <p style="color:var(--dim);font-size:.92rem;text-align:center">Built by <b>Manjunatha Jeenugara</b>, Azure architect and trainer, founder of Vrisama. Guided by one rule: tell students the truth before they spend months.</p>
+</section>
+
+<!-- STEP 1 RESUME -->
+<section id="v-resume" class="card" hidden>
+  <div class="steps"><span class="on"></span><span></span><span></span><span></span></div>
+  <span class="stepnum">Step 1 of 4</span>
+  <h2>Your current resume</h2>
+  <p class="sub">Upload a PDF, Word (.docx) or text file. It's read in your browser and only the text is sent for analysis. We don't keep your resume file.</p>
+  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Upload resume">
+    <strong>Tap to upload your resume</strong><span>PDF, DOCX or TXT · or drag it here</span>
+    <input type="file" id="file" accept=".pdf,.docx,.txt,application/pdf" hidden>
+  </div>
+  <p class="ok" id="fileok" hidden></p>
+  <label class="f" for="resume">Or paste your resume text</label>
+  <textarea id="resume" placeholder="Paste your resume here: roles, years, skills, tools, projects, certifications…"></textarea>
+  <label class="f" for="name">Your first name (optional)</label>
+  <input type="text" id="name" maxlength="40" autocomplete="given-name">
+  <p class="err" id="e1"></p>
+  <div class="nav"><button class="btn ghost" type="button" data-go="intro">&larr; Back</button><button class="btn" type="button" id="n1">Next &rarr;</button></div>
+</section>
+
+<!-- STEP 2 DOMAIN -->
+<section id="v-domain" class="card" hidden>
+  <div class="steps"><span class="on"></span><span class="on"></span><span></span><span></span></div>
+  <span class="stepnum">Step 2 of 4</span>
+  <h2>Which domain do you want to switch to?</h2>
+  <p class="sub">Pick one, or type your own. Be specific if you can (for example "Azure DevOps" rather than "Cloud").</p>
+  <div class="chips" id="domains"></div>
+  <label class="f" for="target">Or type it</label>
+  <input type="text" id="target" maxlength="80" placeholder="e.g. Azure Virtual Desktop, Data Engineering, SRE">
+  <p class="err" id="e2"></p>
+  <div class="nav"><button class="btn ghost" type="button" data-go="resume">&larr; Back</button><button class="btn" type="button" id="n2">Next &rarr;</button></div>
+</section>
+
+<!-- STEP 3 TIME -->
+<section id="v-time" class="card" hidden>
+  <div class="steps"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+  <span class="stepnum">Step 3 of 4</span>
+  <h2>How soon do you want to switch?</h2>
+  <p class="sub">Be honest about your study time. The plan is built around it, and the AI will tell you if the timeline is too short.</p>
+  <label class="f">Target: switch within</label>
+  <div class="chips" id="dayschips"></div>
+  <div class="row">
+    <div><label class="f" for="days">Days</label><input type="number" id="days" min="7" max="730" value="90"></div>
+    <div><label class="f" for="hours">Study hours per day</label><div class="range"><input type="range" id="hours" min="0.5" max="8" step="0.5" value="2"><output id="hoursout">2 h</output></div></div>
+  </div>
+  <label class="consent"><input type="checkbox" id="consent"><span>I agree that my resume text and answers are processed by AI to prepare my report, and that Vrisama keeps the report (not the resume file) so I can reopen it. See the <a href="#privacy">privacy notice</a>.</span></label>
+  <p class="err" id="e3"></p>
+  <div class="nav"><button class="btn ghost" type="button" data-go="domain">&larr; Back</button><button class="btn" type="button" id="n3">Start knowledge check &rarr;</button></div>
+</section>
+
+<!-- LOADING -->
+<section id="v-load" class="card load" hidden aria-live="polite">
+  <div class="spin" aria-hidden="true"></div>
+  <strong id="loadmsg">Reading your resume…</strong>
+  <span id="loadsub">This takes about 20–40 seconds.</span>
+</section>
+
+<!-- STEP 4 QUIZ -->
+<section id="v-quiz" class="card" hidden>
+  <div class="steps"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+  <span class="stepnum">Step 4 of 4</span>
+  <h2>Quick knowledge check</h2>
+  <p class="sub">12 questions on <b id="qtarget"></b>, from easy to hard. Don't guess: choose "I don't know yet" when you don't. An honest score gives you an honest plan.</p>
+  <div class="note" id="tnote" hidden></div>
+  <div class="qprog" id="qprog"></div>
+  <div id="questions"></div>
+  <p class="err" id="e4"></p>
+  <div class="nav"><span></span><button class="btn gold" type="button" id="n4">Get my report · ₹25 &rarr;</button></div>
+</section>
+
+<!-- REPORT -->
+<section id="v-report" hidden></section>
+
+</main>
+
+<div class="noprint"><details id="privacy" style="margin:0 0 20px"><summary>Privacy notice (DPDP Act 2023)</summary>
+<p style="margin-top:10px;font-size:.92rem;color:var(--dim)"><b>Who:</b> Vrisama (Manjunatha Jeenugara), Bengaluru. <b>What we collect:</b> your resume text, chosen domain, timeline, quiz answers and first name, only to prepare your report. <b>Your resume file</b> is read in your browser and is never uploaded or stored; we keep a short AI summary of it with your report so you can reopen it from your private link. <b>Who processes it:</b> an AI provider prepares the analysis; job posts come from Adzuna; payments are handled by Razorpay (we never see your card or UPI details). <b>Your rights:</b> to see, correct or delete your report, or withdraw consent, WhatsApp +91 80886 48210 with your report link and we will act within 7 days. This report is guidance, not a job guarantee.</p></details></div>
+<footer>
+  &copy; <span id="yr">2026</span> Vrisama, Bengaluru · <a href="https://vrisama.in/">vrisama.in</a> · <a href="https://vrisama.in/training/">Training</a> · <a href="https://wa.me/918088648210">WhatsApp</a><br>
+  This report is guidance from AI and live job data, not a job guarantee.
+</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js" defer></script>
+<script>
+(function(){
+'use strict';
+var API='https://zujlajyakkddydaydqhg.supabase.co/functions/v1/career-switch';
+var KEY='sb_publishable_nTiFaYQHVBSboK_uzxOtkQ_BCurnPES';
+try{var o=new URLSearchParams(location.search).get('api');if(o&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname))API=o;}catch(e){}
+var WA='918088648210';
+var DOMAINS=['Azure Cloud','AWS Cloud','DevOps','Azure Virtual Desktop (AVD)','Data Engineering','Data Science / ML','Generative AI','Cybersecurity','Power Platform','SRE / Platform','Full-stack Development','Test Automation','SAP','Salesforce'];
+var DAYS=[30,60,90,120,180,365];
+var ERR={consent:'Please tick the consent box.',resume_short:'Your resume text looks too short. Upload the file again or paste more detail.',target:'Pick or type the domain you want.',days:'Days must be between 7 and 730.',hours:'Study hours must be between 0.5 and 16.',too_many:'Too many tries from this device. Please wait an hour and try again.',ai_not_configured:'The advisor is being set up. Please try again in a little while.',ai_failed:'The AI could not finish this time. Please try again.',payment_required:'Payment is needed to unlock the report.',payment_invalid:'We could not verify the payment. If money was taken, WhatsApp us and we will fix it.',payment_setup:'Payment could not start. Please try again.',not_found:'This report link is not valid.',server:'Something went wrong on our side. Please try again.',network:'Network problem. Check your connection and try again.'};
+var S={resume:'',file:'',target:'',days:90,hours:2,sess:null,qs:[],ans:[]};
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+$('yr').textContent=new Date().getFullYear();
+
+function show(v){['intro','resume','domain','time','load','quiz','report'].forEach(function(x){$('v-'+x).hidden=x!==v});window.scrollTo(0,0);}
+[].forEach.call(document.querySelectorAll('[data-go]'),function(b){b.addEventListener('click',function(){show(b.getAttribute('data-go'))})});
+
+function api(body){
+  return fetch(API,{method:'POST',headers:{'content-type':'application/json',apikey:KEY},body:JSON.stringify(body)})
+   .then(function(r){return r.json().catch(function(){return{error:'server'}}).then(function(j){if(!r.ok||j.error)throw new Error(j.error||'server');return j;})},
+         function(e){if(e&&e.message&&ERR[e.message])throw e;throw new Error('network')});
+}
+var loadTimer;
+function loading(msgs,sub){show('load');$('loadsub').textContent=sub;var i=0;$('loadmsg').textContent=msgs[0];clearInterval(loadTimer);loadTimer=setInterval(function(){i=Math.min(i+1,msgs.length-1);$('loadmsg').textContent=msgs[i]},7000);}
+function stopLoading(){clearInterval(loadTimer)}
+
+/* ---- step 1: resume ---- */
+var drop=$('drop'),file=$('file');
+drop.addEventListener('click',function(){file.click()});
+drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();file.click()}});
+['dragover','dragenter'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.add('over')})});
+['dragleave','drop'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.remove('over')})});
+drop.addEventListener('drop',function(e){if(e.dataTransfer.files[0])readFile(e.dataTransfer.files[0])});
+file.addEventListener('change',function(){if(file.files[0])readFile(file.files[0])});
+function readFile(f){
+  $('e1').textContent='';$('fileok').hidden=true;
+  if(f.size>8*1024*1024){$('e1').textContent='File is larger than 8 MB.';return;}
+  var name=f.name.toLowerCase(),p;
+  if(name.endsWith('.pdf')){
+    if(!window.pdfjsLib){$('e1').textContent='PDF reader is still loading. Try again in a moment.';return;}
+    pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    p=f.arrayBuffer().then(function(buf){return pdfjsLib.getDocument({data:buf}).promise}).then(function(pdf){
+      var jobs=[];for(var i=1;i<=Math.min(pdf.numPages,8);i++)jobs.push(pdf.getPage(i).then(function(pg){return pg.getTextContent()}).then(function(t){return t.items.map(function(x){return x.str}).join(' ')}));
+      return Promise.all(jobs).then(function(a){return a.join('\n')});});
+  }else if(name.endsWith('.docx')){
+    if(!window.mammoth){$('e1').textContent='Word reader is still loading. Try again in a moment.';return;}
+    p=f.arrayBuffer().then(function(buf){return mammoth.extractRawText({arrayBuffer:buf})}).then(function(r){return r.value});
+  }else if(name.endsWith('.txt')){p=f.text();}
+  else{$('e1').textContent='Please upload a PDF, DOCX or TXT file.';return;}
+  p.then(function(t){
+    t=(t||'').replace(/[ \t]+/g,' ').trim();
+    if(t.replace(/\s/g,'').length<200){$('e1').textContent='We could not read enough text from this file (it may be a scanned image). Please paste your resume text instead.';return;}
+    $('resume').value=t.slice(0,24000);S.file=f.name;$('fileok').textContent='✓ Read '+f.name+' ('+t.split(/\s+/).length+' words). You can check the text below.';$('fileok').hidden=false;
+  }).catch(function(){$('e1').textContent='Could not read this file. Please paste your resume text instead.'});
+}
+$('n1').addEventListener('click',function(){
+  var t=$('resume').value.trim();
+  if(t.replace(/\s/g,'').length<200){$('e1').textContent=ERR.resume_short;return;}
+  S.resume=t;$('e1').textContent='';show('domain');
+});
+
+/* ---- step 2: domain ---- */
+DOMAINS.forEach(function(d){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=d;b.setAttribute('aria-pressed','false');
+  b.addEventListener('click',function(){[].forEach.call($('domains').children,function(c){c.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');$('target').value=d;});
+  $('domains').appendChild(b);});
+$('target').addEventListener('input',function(){[].forEach.call($('domains').children,function(c){c.setAttribute('aria-pressed',String(c.textContent===$('target').value))})});
+$('n2').addEventListener('click',function(){var t=$('target').value.trim();if(t.length<2){$('e2').textContent=ERR.target;return;}S.target=t;$('e2').textContent='';show('time');});
+
+/* ---- step 3: time ---- */
+DAYS.forEach(function(d){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=d+' days';b.setAttribute('aria-pressed',String(d===90));
+  b.addEventListener('click',function(){[].forEach.call($('dayschips').children,function(c){c.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');$('days').value=d;});
+  $('dayschips').appendChild(b);});
+$('days').addEventListener('input',function(){[].forEach.call($('dayschips').children,function(c){c.setAttribute('aria-pressed',String(parseInt(c.textContent)===+$('days').value))})});
+$('hours').addEventListener('input',function(){$('hoursout').textContent=$('hours').value+' h'});
+$('n3').addEventListener('click',function(){
+  var d=parseInt($('days').value,10),h=parseFloat($('hours').value);
+  if(!(d>=7&&d<=730)){$('e3').textContent=ERR.days;return;}
+  if(!$('consent').checked){$('e3').textContent=ERR.consent;return;}
+  S.days=d;S.hours=h;$('e3').textContent='';
+  loading(['Reading your resume…','Understanding your experience…','Checking what '+S.target+' really means in jobs…','Writing your 12 questions…'],'This takes about 20–40 seconds.');
+  api({action:'quiz',resume_text:S.resume,target:S.target,days:d,hours:h,name:$('name').value.trim(),consent:true}).then(function(r){
+    stopLoading();S.sess=r;S.qs=r.questions;S.ans=r.questions.map(function(){return null});renderQuiz(r);
+  }).catch(function(e){stopLoading();show('time');$('e3').textContent=ERR[e.message]||ERR.server;});
+});
+
+/* ---- step 4: quiz ---- */
+function renderQuiz(r){
+  $('qtarget').textContent=(r.profile&&r.profile.target&&r.profile.target.clean_name)||S.target;
+  var t=(r.profile&&r.profile.target)||{};
+  if(t.note){$('tnote').innerHTML='<b>First, an honest note:</b> '+esc(t.note)+(t.real_roles&&t.real_roles.length?'<br><b>Real job titles to aim for:</b> '+t.real_roles.map(esc).join(', '):'');$('tnote').hidden=false;}
+  var box=$('questions');box.innerHTML='';
+  r.questions.forEach(function(q,i){
+    var d=document.createElement('fieldset');d.className='q';d.style.border='1px solid var(--line)';
+    var h='<legend class="meta" style="padding:0 6px">Q'+(i+1)+' · '+esc(q.level)+' · '+esc(q.topic)+'</legend><p>'+esc(q.q)+'</p>';
+    q.options.forEach(function(o,j){h+='<label><input type="radio" name="q'+i+'" value="'+j+'"><span>'+esc(o)+'</span></label>'});
+    h+='<label class="idk"><input type="radio" name="q'+i+'" value="-1"><span>I don\'t know yet</span></label>';
+    d.innerHTML=h;
+    d.addEventListener('change',function(e){S.ans[i]=parseInt(e.target.value,10);prog();});
+    box.appendChild(d);
+  });
+  var paid=r.paid_mode;$('n4').innerHTML=paid?'Get my report · ₹'+(r.price_paise/100)+' &rarr;':'Get my report (free during pilot) &rarr;';
+  prog();show('quiz');
+}
+function prog(){var n=S.ans.filter(function(a){return a!==null}).length;$('qprog').textContent=n+' of '+S.qs.length+' answered';}
+$('n4').addEventListener('click',function(){
+  var miss=S.ans.indexOf(null);
+  if(miss>=0){$('e4').textContent='Please answer question '+(miss+1)+' (or choose "I don\'t know yet").';var q=$('questions').children[miss];if(q)q.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  $('e4').textContent='';$('n4').disabled=true;
+  api({action:'pay',id:S.sess.id,token:S.sess.token}).then(function(p){
+    if(p.mode==='free')return analyze(null);
+    return loadRzp().then(function(){
+      var rz=new Razorpay({key:p.key_id,order_id:p.order_id,amount:p.amount,currency:'INR',name:'Vrisama',description:'Career Switch Report · '+S.target,theme:{color:'#0B3FC4'},
+        prefill:{name:$('name').value.trim()},
+        handler:function(res){analyze({order_id:res.razorpay_order_id,payment_id:res.razorpay_payment_id,signature:res.razorpay_signature})},
+        modal:{ondismiss:function(){$('n4').disabled=false;$('e4').textContent='Payment was cancelled. Tap the button to try again.'}}});
+      rz.on('payment.failed',function(){$('e4').textContent='Payment failed. No money was taken, or it will be refunded automatically. Please try again.'});
+      rz.open();
+    });
+  }).catch(function(e){$('n4').disabled=false;$('e4').textContent=ERR[e.message]||ERR.server;});
+});
+function loadRzp(){return window.Razorpay?Promise.resolve():new Promise(function(ok,no){var s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=ok;s.onerror=function(){no(new Error('payment_setup'))};document.head.appendChild(s);});}
+function analyze(payment){
+  loading(['Scoring your answers…','Pulling 25 live job posts in India…','Counting the skills employers ask for…','Comparing them with your resume…','Building your day-by-day plan…','Writing your honest verdict…'],'Deep analysis takes about 40–90 seconds. Please keep this page open.');
+  return api({action:'analyze',id:S.sess.id,token:S.sess.token,answers:S.ans,payment:payment}).then(function(r){
+    stopLoading();var link=S.sess.id+'.'+S.sess.token;store.set('vrisama_switch_last',link);history.replaceState(null,'','#r='+link);renderReport(r);
+  }).catch(function(e){stopLoading();show('quiz');$('n4').disabled=false;$('e4').textContent=(ERR[e.message]||ERR.server)+(payment?' Your payment is saved; tap the button again to retry.':'');});
+}
+
+/* ---- report ---- */
+var LV={realistic:'REALISTIC',stretch:'POSSIBLE WITH EFFORT',not_realistic:'NOT REALISTIC YET'};
+function bars(arr,cls,max){return (arr||[]).map(function(x){var w=max?Math.max(4,Math.round(100*(x.jobs||0)/max)):0;return '<div class="bar"><span>'+esc(x.skill)+'</span><i class="'+cls+'" style="width:'+w+'%"></i><em>'+(x.jobs||0)+'</em></div>'}).join('');}
+function renderReport(r){
+  var R=r.report||{},v=R.verdict||{},sm=R.summary||{},m=R.market||{},jobs=r.jobs||[],nm=r.name?esc(r.name)+', ':'';
+  var maxJ=jobs.length||Math.max.apply(null,[1].concat((m.must_have||[]).map(function(x){return x.jobs||0})));
+  var h='';
+  h+='<div class="verdict '+esc(v.level)+'"><span class="tag">'+(LV[v.level]||'VERDICT')+'</span>'+(r.name?'<p style="margin:0 0 6px;color:#B4C3F0;font-weight:700">'+esc(r.name)+"'s career switch report · "+esc(r.target)+'</p>':'')+'<h2>'+esc(v.headline)+'</h2><p>'+esc(v.honest_note)+'</p>'+
+     '<div class="stats"><div><b>'+(R.readiness_pct|0)+'%</b><span>ready today</span></div><div><b>'+(r.score|0)+'/'+(r.total|0)+'</b><span>knowledge check</span></div><div><b>'+(v.realistic_days|0)+'</b><span>realistic days (you chose '+(r.days|0)+')</span></div><div><b>Day '+(R.apply_from_day|0)+'</b><span>start applying</span></div></div></div>';
+  h+='<div class="summary"><span class="stepnum">Your summary</span><h3>Aim for: '+esc(R.recommended_role)+'</h3><p class="one">'+esc(sm.one_line)+'</p><div class="two"><div><b>What you already have</b><ul>'+(sm.have||[]).map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul></div><div><b>What you need to do in '+(sm.in_days|0)+' days</b><ul>'+(sm.todo||[]).map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div>'+
+     '<div class="actions noprint"><a class="btn wa" id="share" target="_blank" rel="noopener">Send summary on WhatsApp</a><button class="btn ghost" type="button" id="pdf">Save as PDF</button><button class="btn ghost" type="button" id="copy">Copy report link</button></div></div>';
+  h+='<div class="two"><div class="card sec"><h3>Strengths you carry over</h3><ul class="list">'+(R.have||[]).map(function(x){return'<li><b>'+esc(x.skill)+'</b><small>'+esc(x.why_it_helps)+'</small></li>'}).join('')+'</ul></div>'+
+     '<div class="card sec"><h3>Gaps to close</h3><ul class="list">'+(R.gaps||[]).map(function(x){return'<li><b>'+esc(x.skill)+'</b><span class="pri '+(x.priority==='must'?'must':'good')+'">'+(x.priority==='must'?'must have':'good to have')+'</span><small>You now: '+esc(x.now)+' · about '+(x.days|0)+' days</small></li>'}).join('')+'</ul></div></div>';
+  h+='<div class="card sec"><h3>What the job market asks for</h3><p class="sub" style="color:var(--dim);margin-bottom:10px">'+esc(m.source_note)+(m.salary_note?' · '+esc(m.salary_note):'')+'</p><b>Must have</b>'+bars(m.must_have,'',maxJ)+'<b style="display:block;margin-top:14px">Better to have</b>'+bars(m.better_to_have,'b',maxJ)+'</div>';
+  h+='<div class="card sec"><h3>Your day-by-day plan</h3><div class="plan">'+(R.plan||[]).map(function(p){return'<div class="phase"><span class="d">Days '+esc(p.days)+'</span><strong>'+esc(p.focus)+'</strong><ul>'+(p.tasks||[]).map(function(t){return'<li>'+esc(t)+'</li>'}).join('')+'</ul><span class="out">✓ '+esc(p.outcome)+'</span></div>'}).join('')+'</div>'+
+     ((R.certifications||[]).length?'<h3 style="margin-top:8px">Certifications</h3><ul class="list">'+R.certifications.map(function(c){return'<li><b>'+esc(c.name)+'</b> · '+esc(c.when)+'<small>'+esc(c.why)+'</small></li>'}).join('')+'</ul>':'')+
+     ((R.portfolio||[]).length?'<h3 style="margin-top:14px">Projects to show employers</h3><ul class="list">'+R.portfolio.map(function(c){return'<li>'+esc(c)+'</li>'}).join('')+'</ul>':'')+'</div>';
+  if(jobs.length)h+='<div class="card sec"><h3>'+jobs.length+' live jobs in India for this path</h3><div class="jobs">'+jobs.map(function(j){var sal=j.salary_min?' · ₹'+(j.salary_min/100000).toFixed(1)+'–'+(j.salary_max/100000).toFixed(1)+' LPA':'';return(j.url?'<a class="job" href="'+esc(j.url)+'" target="_blank" rel="noopener nofollow">':'<div class="job">')+'<b>'+esc(j.title)+'</b><small>'+esc(j.company)+' · '+esc(j.location)+sal+(j.posted?' · posted '+esc(j.posted):'')+'</small>'+(j.url?'</a>':'</div>')}).join('')+'</div></div>';
+  if((r.review||[]).length)h+='<details class="noprint" style="margin-bottom:22px"><summary>See your knowledge check answers</summary>'+r.review.map(function(q,i){var ok=q.chosen===q.answer;return'<div class="rv"><b>Q'+(i+1)+'.</b> '+esc(q.q)+'<br>'+(ok?'<span class="y">✓ Correct</span>':'<span class="n">'+(q.chosen<0?'Not known yet':'✗ You chose: '+esc(q.options[q.chosen]))+'</span>')+' · Answer: '+esc(q.options[q.answer])+'</div>'}).join('')+'</details>';
+  h+='<div class="cta noprint"><h3>Want a trainer to walk this plan with you?</h3><p>Manju runs live Azure, cloud and AI training with hands-on labs. Bring this report and he will tell you honestly if the course fits.</p><div class="actions"><a class="btn gold" href="https://vrisama.in/training/">See training</a><a class="btn wa" id="talk" target="_blank" rel="noopener">WhatsApp Manju</a></div></div>';
+  h+='<p class="noprint" style="text-align:center;margin-bottom:10px"><a href="./" id="again">Check another domain</a></p>';
+  $('v-report').innerHTML=h;show('report');
+  var link='https://vrisama.in/switch/#r='+r.id+'.'+(S.sess?S.sess.token:(location.hash.split('.')[1]||''));
+  var msg='My career switch plan from Vrisama\n\nTarget: '+(R.recommended_role||r.target)+'\nVerdict: '+(LV[v.level]||'')+' · ready '+(R.readiness_pct|0)+'% · '+(v.realistic_days|0)+' days\n\nI have:\n- '+(sm.have||[]).join('\n- ')+'\n\nTo do in '+(sm.in_days|0)+' days:\n- '+(sm.todo||[]).join('\n- ')+'\n\nFull report: '+link;
+  $('share').href='https://wa.me/?text='+encodeURIComponent(msg);
+  $('talk').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hi Manju, I did the Career Switch check for '+(R.recommended_role||r.target)+'. Can you guide me? '+link);
+  $('pdf').addEventListener('click',function(){window.print()});
+  $('copy').addEventListener('click',function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(function(){b.textContent='Copied ✓'},function(){prompt('Copy your report link:',link)})});
+  $('again').addEventListener('click',function(e){e.preventDefault();history.replaceState(null,'',location.pathname+location.search);location.reload();});
+}
+
+/* ---- reopen a saved report ---- */
+var m=/#r=([0-9a-f-]{36})\.([0-9a-f-]{36})/i.exec(location.hash);
+if(m){loading(['Opening your report…'],'');api({action:'get',id:m[1],token:m[2]}).then(function(r){stopLoading();if(r.pending){show('intro');return;}S.sess={id:m[1],token:m[2]};renderReport(r)}).catch(function(){stopLoading();show('intro')});}
+else{var last=store.get('vrisama_switch_last');if(last){var p=document.createElement('p');p.style.cssText='text-align:center;margin-top:14px';p.innerHTML='<a href="#r='+esc(last)+'">Open your last report &rarr;</a>';$('v-intro').appendChild(p);p.firstChild.addEventListener('click',function(){setTimeout(function(){location.reload()},10)});}}
+})();
+</script>
+</body>
+</html>

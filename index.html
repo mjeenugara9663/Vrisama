@@ -151,6 +151,12 @@ footer a{text-underline-offset:4px}
 .preview .snd{position:absolute;right:12px;bottom:12px;z-index:2;display:flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:8px 13px 8px 10px;background:rgba(10,20,60,.75);color:#fff;font:700 .8rem var(--body);cursor:pointer}
 .preview .snd svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .preview .snd .spk{fill:#fff}.preview .snd .w{display:none}.preview .snd.on .w{display:inline}.preview .snd.on .x{display:none}.preview .snd.on span{display:none}
+.adpair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.adpair .adcard{grid-template-columns:minmax(0,220px) 1fr;gap:26px;scroll-margin-top:90px}
+.adpair .adtext h2{font-size:clamp(1.5rem,2.2vw,2rem)}
+.adpair .adtext p{margin:10px 0 18px}
+@media (max-width:1100px){.adpair{grid-template-columns:1fr}.adpair .adcard{grid-template-columns:minmax(0,300px) 1fr;gap:44px}}
+@media (max-width:860px){.adpair .adcard{grid-template-columns:1fr;gap:24px}}
 .adtext small{display:block;font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#FFC21A;margin-bottom:10px}
 .adtext h2{color:#fff}
 .adtext p{color:#C9D4FF;margin:12px 0 22px;max-width:28em}
@@ -257,12 +263,12 @@ footer a{text-underline-offset:4px}
   </div>
 </section>
 
-<section class="adband pad" id="video-ads" aria-labelledby="ads-title">
-  <div class="adcard">
-    <div class="preview" id="adpreview">
-      <video id="adv" src="https://ads.vrisama.in/vrisama-ad-mobile.mp4" poster="https://ads.vrisama.in/vrisama-ad-poster.jpg" preload="none" playsinline aria-label="Vrisama sample video ad, 25 seconds"></video>
+<section class="adband pad adpair" aria-label="Vrisama products">
+  <div class="adcard" id="video-ads" aria-labelledby="ads-title">
+    <div class="preview">
+      <video class="autov" src="https://ads.vrisama.in/vrisama-ad-mobile.mp4" poster="https://ads.vrisama.in/vrisama-ad-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vrisama sample video ad, 25 seconds"></video>
       <span class="tag">30% OFF</span>
-      <button class="play" type="button" aria-label="Play sample ad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+      <button class="snd" id="adsnd" type="button" aria-label="Turn sound on" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9v6h4l5 4V5L8 9z"/><path class="x" d="M16 9l5 6M21 9l-5 6"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Tap for sound</span></button>
     </div>
     <div class="adtext">
       <small>SAMPLE AD · MADE BY VRISAMA</small>
@@ -272,19 +278,16 @@ footer a{text-underline-offset:4px}
       <p class="fine">30% off applies to video creation only. Ad spend on Google or Meta is separate.</p>
     </div>
   </div>
-</section>
-
-<section class="adband pad" id="smartshop" aria-labelledby="ss-title">
-  <div class="adcard">
-    <div class="preview" id="sspreview">
-      <video id="ssv" src="smartshop-ad.mp4" poster="smartshop-ad-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vrisama SmartShop video, 32 seconds"></video>
+  <div class="adcard" id="smartshop" aria-labelledby="ss-title">
+    <div class="preview">
+      <video class="autov" src="smartshop-ad.mp4" poster="smartshop-ad-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vrisama SmartShop video, 32 seconds"></video>
       <span class="tag">FREE 90 DAYS</span>
       <button class="snd" id="sssnd" type="button" aria-label="Turn sound on" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9v6h4l5 4V5L8 9z"/><path class="x" d="M16 9l5 6M21 9l-5 6"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Tap for sound</span></button>
     </div>
     <div class="adtext">
       <small>NEW · VRISAMA SMARTSHOP</small>
       <h2 id="ss-title">SmartShop</h2>
-      <p>A free online shop page for local stores. Customers browse your products and order straight on WhatsApp. No app, no commission. The first 10 shops get 90 days free.</p>
+      <p>A free online shop page for local stores. Customers browse your products and order on WhatsApp. No app, no commission. First 10 shops get 90 days free.</p>
       <a class="btn btn-gold" href="https://smartshop.vrisama.in/">Register your shop &rarr;</a>
       <p class="fine">For general stores, supermarkets, paint, electrical, pharmacy and more.</p>
     </div>
@@ -435,23 +438,20 @@ var WHATSAPP = "918088648210";   // used only inside the WhatsApp links, never s
     var message='Hi Manju, I am interested in upcoming Vrisama training.\nName: '+name+'\nTopics: '+topics.join(', ')+(email?'\nEmail: '+email:'')+'\nPlease let me know when suitable training is announced.';
     window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(message),'_blank','noopener');
   });
-  var box=document.getElementById('adpreview'), v=document.getElementById('adv');
-  box.querySelector('.play').addEventListener('click',function(){v.controls=true;v.play();});
-  v.addEventListener('play',function(){box.classList.add('playing');});
-  v.addEventListener('ended',function(){box.classList.remove('playing');});
-  var sv=document.getElementById('ssv'), sb=document.getElementById('sssnd');
-  if(sv){
-    sv.muted=true;
-    var ssPlay=function(){var p=sv.play();if(p&&p.catch)p.catch(function(){});};
+  var vids=[].slice.call(document.querySelectorAll('video.autov'));
+  var vplay=function(v){var p=v.play();if(p&&p.catch)p.catch(function(){});};
+  vids.forEach(function(v){
+    v.muted=true;
     if('IntersectionObserver' in window){
-      new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)ssPlay();else sv.pause();});},{threshold:.25}).observe(sv);
-    } else ssPlay();
-    sb.addEventListener('click',function(){
-      sv.muted=!sv.muted; if(!sv.muted){sv.volume=1;ssPlay();}
-      sb.classList.toggle('on',!sv.muted); sb.setAttribute('aria-pressed',String(!sv.muted));
-      sb.setAttribute('aria-label',sv.muted?'Turn sound on':'Turn sound off');
+      new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)vplay(v);else v.pause();});},{threshold:.25}).observe(v);
+    } else vplay(v);
+    var btn=v.parentNode.querySelector('.snd');
+    btn.addEventListener('click',function(){
+      var on=v.muted;
+      vids.forEach(function(o){o.muted=true;var b=o.parentNode.querySelector('.snd');b.classList.remove('on');b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Turn sound on');});
+      if(on){v.muted=false;v.volume=1;vplay(v);btn.classList.add('on');btn.setAttribute('aria-pressed','true');btn.setAttribute('aria-label','Turn sound off');}
     });
-  }
+  });
   document.getElementById('yr').textContent=new Date().getFullYear();
 })();
 </script>

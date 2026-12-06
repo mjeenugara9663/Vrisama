@@ -144,6 +144,12 @@ textarea{min-height:140px;resize:vertical}
 .summary h3{margin-bottom:6px}
 .summary .one{font-weight:800;color:var(--blue);margin-bottom:14px}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.sites{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.site{display:flex;align-items:center;gap:12px;text-decoration:none;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--text);background:#fff}
+.site:hover{border-color:var(--blue);background:var(--sky)}
+.site i{flex:none;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:900 .95rem var(--display);font-style:normal;color:#fff}
+.site b{display:block;color:var(--navy)}
+.site small{color:var(--dim)}
 details{border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:#fff}
 details summary{cursor:pointer;font-weight:800;color:var(--navy)}
 .rv{padding:10px 0;border-top:1px solid var(--sky);font-size:.92rem}
@@ -153,6 +159,7 @@ details summary{cursor:pointer;font-weight:800;color:var(--navy)}
 footer{color:var(--dim);font-size:.85rem;padding:24px 0 40px;text-align:center}
 footer a{color:var(--dim)}
 @media (max-width:720px){
+  .sites{grid-template-columns:1fr}
   .why{grid-template-columns:1fr}.row,.two{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
   .hero{padding:28px 22px}.card{padding:22px 18px}.nav .btn{flex:1}
 }
@@ -425,6 +432,10 @@ function renderReport(r){
      ((R.certifications||[]).length?'<h3 style="margin-top:8px">Certifications</h3><ul class="list">'+R.certifications.map(function(c){return'<li><b>'+esc(c.name)+'</b> · '+esc(c.when)+'<small>'+esc(c.why)+'</small></li>'}).join('')+'</ul>':'')+
      ((R.portfolio||[]).length?'<h3 style="margin-top:14px">Projects to show employers</h3><ul class="list">'+R.portfolio.map(function(c){return'<li>'+esc(c)+'</li>'}).join('')+'</ul>':'')+'</div>';
   if(jobs.length)h+='<div class="card sec"><h3>'+jobs.length+' live jobs in India for this path</h3><div class="jobs">'+jobs.map(function(j){var sal=j.salary_min?' · ₹'+(j.salary_min/100000).toFixed(1)+'–'+(j.salary_max/100000).toFixed(1)+' LPA':'';return(j.url?'<a class="job" href="'+esc(j.url)+'" target="_blank" rel="noopener nofollow">':'<div class="job">')+'<b>'+esc(j.title)+'</b><small>'+esc(j.company)+' · '+esc(j.location)+sal+(j.posted?' · posted '+esc(j.posted):'')+'</small>'+(j.url?'</a>':'</div>')}).join('')+'</div></div>';
+  var tq=((r.profile&&r.profile.target&&r.profile.target.job_search_query)||(R.recommended_role||r.target||'')).replace(/\([^)]*\)/g,' ').replace(/[^A-Za-z0-9+#. ]+/g,' ').replace(/\s+/g,' ').trim();
+  var qe=encodeURIComponent(tq),slug=tq.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  var SITES=[['Naukri','N','#2D6DF6','https://www.naukri.com/'+slug+'-jobs','India\'s largest job site'],['LinkedIn Jobs','in','#0A66C2','https://www.linkedin.com/jobs/search/?keywords='+qe+'&location=India','Recruiters + referrals'],['Indeed India','i','#2557A7','https://in.indeed.com/jobs?q='+qe+'&l=India','Big mix of company jobs'],['foundit','f','#6E3CD1','https://www.foundit.in/srp/results?query='+qe,'Formerly Monster India']];
+  if(tq)h+='<div class="card sec"><h3>Look for jobs on the best job sites</h3><p style="color:var(--dim);margin-bottom:14px">Live searches for <b>'+esc(tq)+'</b> in India. Set a job alert on each so new posts come to you, and apply from <b>day '+(R.apply_from_day|0)+'</b> of your plan.</p><div class="sites">'+SITES.map(function(s){return'<a class="site" href="'+esc(s[3])+'" target="_blank" rel="noopener"><i style="background:'+s[2]+'">'+s[1]+'</i><span><b>'+s[0]+' &rarr;</b><small>'+s[4]+'</small></span></a>'}).join('')+'</div></div>';
   if((r.review||[]).length)h+='<details class="noprint" style="margin-bottom:22px"><summary>See your knowledge check answers</summary>'+r.review.map(function(q,i){var ok=q.chosen===q.answer;return'<div class="rv"><b>Q'+(i+1)+'.</b> '+esc(q.q)+'<br>'+(ok?'<span class="y">✓ Correct</span>':'<span class="n">'+(q.chosen<0?'Not known yet':'✗ You chose: '+esc(q.options[q.chosen]))+'</span>')+' · Answer: '+esc(q.options[q.answer])+'</div>'}).join('')+'</details>';
   h+='<div class="cta noprint"><h3>Want a trainer to walk this plan with you?</h3><p>Manju runs live Azure, cloud and AI training with hands-on labs. Bring this report and he will tell you honestly if the course fits.</p><div class="actions"><a class="btn gold" href="https://vrisama.in/training/">See training</a><a class="btn wa" id="talk" target="_blank" rel="noopener">WhatsApp Manju</a></div></div>';
   h+='<p class="noprint" style="text-align:center;margin-bottom:10px"><a href="./" id="again">Check another domain</a></p>';

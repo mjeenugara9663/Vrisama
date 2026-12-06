@@ -38,32 +38,32 @@ footer{color:var(--dim);font-size:.85rem;padding:0 0 40px;text-align:center;line
 <h2>1. What we collect and why</h2>
 <table><thead><tr><th>Data</th><th>Why we need it</th><th>Kept for</th></tr></thead><tbody>
 <tr><td>Resume file</td><td>Read <b>on your own device</b> to get the text. The file is never uploaded.</td><td>Never stored</td></tr>
-<tr><td>Resume text</td><td>To understand your experience. Before it leaves your device, we remove email addresses, phone numbers, links, addresses, PIN codes, dates of birth and ID numbers (PAN, Aadhaar, passport). Our server removes them again before the AI sees it.</td><td>Not stored; used once</td></tr>
-<tr><td>AI summary of your resume (role, years, skills, tools, education, first name)</td><td>To prepare and show your report</td><td>90 days, or until you delete it</td></tr>
+<tr><td>Resume text</td><td>To understand your experience. Before it leaves your device we automatically remove common contact and identity details (email, phone, links, address lines, PIN codes, date of birth, family and personal details, PAN, Aadhaar, passport, voter ID and licence numbers) and show you the result, so you can delete anything else before continuing. Our server repeats the removal before the AI sees the text. Automatic removal can miss unusual formats, so please check.</td><td>Not stored; used once</td></tr>
+<tr><td>AI summary of your resume (role, years, skills, tools, certifications, education)</td><td>To prepare and show your report</td><td>90 days, or until you delete it</td></tr>
 <tr><td>Target domain, days, study hours, quiz answers and score</td><td>To prepare your report</td><td>90 days, or until you delete it</td></tr>
-<tr><td>First name (optional)</td><td>To address you in the report</td><td>90 days, or until you delete it</td></tr>
+<tr><td>First name (optional, only if you type it)</td><td>To address you in the report</td><td>90 days, or until you delete it</td></tr>
 <tr><td>Email (optional)</td><td>Only to tell you about a problem with your data, such as a security incident. No marketing.</td><td>90 days, or until you delete it</td></tr>
 <tr><td>Age confirmation (18 or older) and consent time</td><td>To show you gave valid consent</td><td>With the report</td></tr>
 <tr><td>Payment reference (Razorpay order and payment ID)</td><td>To confirm your ₹25 payment and handle refunds</td><td>With the report; Razorpay keeps its own records as the law requires</td></tr>
-<tr><td>Scrambled (hashed) IP address</td><td>To stop misuse with rate limits</td><td>2 days</td></tr>
-<tr><td>Security log of events (report created, viewed, deleted, failed attempts), with a hashed IP and no resume data</td><td>To detect and investigate misuse, as DPDP Rule 6 requires</td><td>About 13 months</td></tr>
+<tr><td>Scrambled (hashed) IP address, not linked to your report</td><td>To stop misuse with rate limits</td><td>2 days in the rate-limit table; also in the security log below</td></tr>
+<tr><td>Security log of events (report created, viewed, deleted, failed attempts) with a hashed IP and the report's ID; no resume data</td><td>To detect and investigate misuse, as DPDP Rule 6 requires</td><td>About 13 months. If you delete your report, its log entries are made anonymous at once.</td></tr>
 </tbody></table>
 <p>We never see your card, UPI or bank details. Razorpay handles them.</p>
 
 <h2>2. Who processes it for us</h2>
 <ul>
-<li><b>AI provider</b>: reads the cleaned resume text and quiz results to write the report.</li>
+<li><b>AI model provider</b> (reached through an AI credit API service): reads the cleaned resume text and quiz results to write the report. Its servers may be outside India, and it keeps data under its own policy.</li>
 <li><b>Supabase</b>: hosts our database and server code.</li>
-<li><b>Razorpay</b>: takes the payment.</li>
+<li><b>Razorpay</b>: takes the payment. We send it only the amount and a reference number, not your resume or target.</li>
 <li><b>Adzuna</b>: supplies job posts. We send it only the job title to search for, never your data.</li>
-<li><b>GitHub Pages</b>: hosts the web page.</li>
+<li><b>GitHub Pages</b>: hosts the web page. <b>Google Fonts</b> supplies the page fonts, so it sees your IP address like any website visit.</li>
 </ul>
 <p>Some of these providers store data outside India. Indian law allows this, subject to any conditions the Government sets.</p>
 
 <h2>3. Your rights</h2>
 <ul>
-<li><b>See your data:</b> open your report link at any time.</li>
-<li><b>Delete it and withdraw consent:</b> tap <b>Delete my report</b> on the report page. Everything about you is erased at once. Withdrawing consent is as easy as giving it.</li>
+<li><b>See your data:</b> open your report link at any time. If you stop part-way, this browser remembers your check so you can continue or delete it.</li>
+<li><b>Delete it and withdraw consent:</b> tap <b>Delete my report and data</b> on the report page, or <b>Delete this check</b> if you stopped before the report. Your report and everything we hold for it are erased at once, and its security-log entries become anonymous. Razorpay keeps its own payment record as the law requires. Withdrawing consent is as easy as giving it.</li>
 <li><b>Correct it:</b> run a new check with corrected details, then delete the old report.</li>
 <li><b>Ask questions or complain:</b> contact us. We reply within 7 days, well within the 90 days the DPDP Rules allow.</li>
 <li><b>Nominate someone</b> to act for you if you die or become unable to act, by writing to us.</li>
